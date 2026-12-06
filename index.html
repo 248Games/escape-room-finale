@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<title>Escape Room Finale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+/* VOICE   occasion: the tense last minute of a game, then a party
+   IDEA    the room's last obstacle, a round steel vault door with a brass nameplate and a combination lock
+   PICTURE the vault in SVG with the team name engraved live, the lock's four brass digit drums, then the door swinging open on light, a trophy and confetti
+   COLOUR  blue-black room in every theme, steel-blue metal, brass gold as the one accent, red and green lock lamps
+   TYPE    Cinzel for engraved titles and digits, Manrope for everything else
+   LAYOUT  one centred column per screen (picture, title, prompt, control, button); the picture is sized by screen height so phones keep it all in view */
+:root{color-scheme:dark;--bg:#070b14;--ink:#f4ecda;--mute:#aab4cb;--gold:#f0c058;--hi:#ffe49c;--red:#ff6b6b;--green:#3ddc8e;--focus:#a3b8ff;--serif:Cinzel,"Trajan Pro",Georgia,serif;--sans:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:hidden;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(60% 50% at 50% 0%,rgba(255,206,120,.16),transparent 72%),radial-gradient(130% 95% at 50% 45%,transparent 50%,rgba(0,0,0,.7)),linear-gradient(180deg,#0c1426,#070b14 55%,#04070d)}
+.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.6s ease;background:radial-gradient(55% 45% at 50% 30%,rgba(255,190,80,.3),transparent 72%)}
+.lit .glow{opacity:1}
+.grain{position:fixed;inset:0;z-index:7;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(14px,env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right)) 8px max(5vw,16px,env(safe-area-inset-left))}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px/1 var(--serif);white-space:nowrap}
+.brand svg{width:28px;height:28px;flex:none}
+.steps{display:flex;align-items:center;gap:8px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--mute)}
+.steps li{display:flex;align-items:center;gap:8px}
+.steps li+li::before{content:"";width:clamp(10px,3vw,28px);height:1px;background:rgba(255,255,255,.22)}
+.steps i{width:12px;height:12px;flex:none;border-radius:50%;border:1.5px solid rgba(255,255,255,.35)}
+.steps .done,.steps .now{color:var(--ink)}
+.steps .now{font-weight:700}
+.steps .done i{border-color:var(--gold);background:var(--gold)}
+.steps .now i{border-color:var(--gold);background:radial-gradient(circle,var(--gold) 0 2.5px,transparent 3px);box-shadow:0 0 0 3px rgba(240,192,88,.2)}
+main{flex:1;display:grid;align-content:center;justify-items:center;padding:clamp(6px,2vh,28px) max(5vw,16px) max(clamp(28px,6vh,64px),env(safe-area-inset-bottom));overflow-x:hidden;overflow-x:clip}
+.screen{grid-area:1/1;position:relative;z-index:0;width:min(100%,640px);display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.2vh,20px);text-align:center}
+.screen.win{width:min(100%,1100px)}
+.screen.enter{animation:enter .75s cubic-bezier(.2,.8,.2,1) .12s both}
+.screen.leave{animation:leave .42s ease-in both;pointer-events:none}
+@keyframes enter{from{opacity:0;transform:translateY(22px) scale(.97)}}
+@keyframes leave{to{opacity:0;transform:translateY(-14px) scale(1.04)}}
+h1{margin:0;font:800 clamp(28px,7.4vw,58px)/1.05 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+h1:focus{outline:none}
+.lead{margin:0;max-width:34ch;font-size:clamp(17px,2.2vw,20px);color:var(--mute);text-wrap:balance}
+.form{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.field{width:min(100%,420px);height:60px;padding:0 18px;border:2px solid rgba(240,192,88,.45);border-radius:16px;background:#0a101d;color:var(--ink);font:700 20px var(--sans);text-align:center;box-shadow:inset 0 2px 10px rgba(0,0,0,.6);transition:border-color .2s,box-shadow .2s}
+.field::placeholder{color:#717c95;font-weight:500}
+.field:focus{outline:none;border-color:var(--gold);box-shadow:inset 0 2px 10px rgba(0,0,0,.6),0 0 0 4px rgba(240,192,88,.2)}
+.field.bad{border-color:var(--red)}
+.msg{min-height:1.55em;margin:0;font-weight:700}
+.msg.err{color:#ffa3a3}
+.msg.ok{color:#8ff0c0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:min(100%,240px);min-height:56px;padding:0 30px;border:0;border-radius:16px;background:linear-gradient(180deg,#ffe9a8,#f0c058 50%,#d49a33);color:#2a1903;font:800 18px/1 var(--sans);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(120,70,10,.45),0 14px 30px -12px rgba(240,192,88,.6);cursor:pointer;transition:transform .15s}
+.btn:hover{background:linear-gradient(180deg,#fff2c9,#f6cd6d 50%,#dea53f)}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn:disabled{opacity:.6;cursor:default}
+.btn svg{width:20px;height:20px}
+.shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
+.vault{--v:clamp(150px,min(34vh,64vw),290px);position:relative;flex:none;width:var(--v);height:var(--v);margin-bottom:4px;perspective:1100px;isolation:isolate}
+.win .vault{--v:clamp(140px,min(29vh,56vw),260px)}
+@supports (height:1svh){.vault{--v:clamp(150px,min(34svh,64vw),290px)}.win .vault{--v:clamp(140px,min(29svh,56vw),260px)}}
+@media (max-height:720px){.vault{--v:clamp(120px,min(27vh,60vw),240px)}.win .vault{--v:clamp(110px,min(23vh,52vw),210px)}}
+.vault>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.door{transform-origin:10.6% 50%;transition:transform 1.3s cubic-bezier(.55,.05,.2,1)}
+.open .door{transform:rotateY(-80deg)}
+.bolt{transition:transform .5s cubic-bezier(.6,0,.3,1)}
+.unlock .bolt{transform:translateX(-22px)}
+.wheel{transform-origin:160px 160px;transition:transform 1.1s cubic-bezier(.45,0,.2,1) .2s}
+.unlock .wheel{transform:rotate(300deg)}
+.lamp,.lamp-glow{fill:#f2b649;transition:fill .3s}
+.lamp-glow{opacity:.35}
+.unlock .lamp,.unlock .lamp-glow{fill:var(--green)}
+.plate-text,.plate-hl{font-family:var(--serif);font-weight:800;text-anchor:middle}
+.plate-text{fill:#3b2608}
+.plate-hl{fill:#fff1c2;opacity:.55}
+.plate-text.empty,.plate-hl.empty{opacity:.4}
+.rays{position:absolute;inset:-62%;z-index:-1;opacity:0;pointer-events:none;transition:opacity 1.4s ease;-webkit-mask:radial-gradient(closest-side,#000 22%,transparent);mask:radial-gradient(closest-side,#000 22%,transparent)}
+.rays i{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,212,120,.42) 0deg 5deg,transparent 5deg 15deg);animation:spin 50s linear infinite paused}
+.screen:not(.win) .rays{display:none}
+.lit .rays{opacity:1}
+.lit .rays i{animation-play-state:running}
+@keyframes spin{to{transform:rotate(1turn)}}
+.lock{position:relative;width:min(100%,440px);margin-top:4px;padding:16px clamp(14px,4vw,26px) clamp(18px,4vw,26px);border:1px solid #44527a;border-radius:24px;background:radial-gradient(circle at 15px 15px,#e9c46a 0 2.5px,#5a3d0e 3px 4px,transparent 4.5px),radial-gradient(circle at calc(100% - 15px) 15px,#e9c46a 0 2.5px,#5a3d0e 3px 4px,transparent 4.5px),radial-gradient(circle at 15px calc(100% - 15px),#e9c46a 0 2.5px,#5a3d0e 3px 4px,transparent 4.5px),radial-gradient(circle at calc(100% - 15px) calc(100% - 15px),#e9c46a 0 2.5px,#5a3d0e 3px 4px,transparent 4.5px),linear-gradient(165deg,#36456a,#1b2539 55%,#111827);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 6px #0a0f1b,0 0 0 7px rgba(240,192,88,.4),0 40px 70px -28px #000}
+.lock-top{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px;font-size:14px;font-weight:700;color:var(--mute)}
+.led{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(0,0,0,.4),0 0 14px 3px rgba(255,107,107,.6);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.right .led{background:var(--green);box-shadow:0 0 0 3px rgba(0,0,0,.4),0 0 18px 4px rgba(61,220,142,.7);animation:none}
+.right .lock-top{color:#9ff2c8}
+.wrong .lock-top{color:#ffb3b3}
+.slotwrap{position:relative}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2.4vw,14px)}
+.slot{position:relative;display:grid;place-items:center;height:clamp(78px,22vw,108px);overflow:hidden;border:2px solid #8f6a24;border-radius:12px;background:linear-gradient(180deg,#020409,#1a2335 28%,#2c3854 50%,#1a2335 72%,#020409);box-shadow:inset 0 0 0 1px rgba(255,228,156,.18);color:var(--hi);font:800 clamp(40px,11vw,60px)/1 var(--serif);transition:border-color .2s,color .2s,box-shadow .2s}
+.slot .d{display:block;animation:roll .34s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes roll{from{opacity:0;transform:translateY(-75%)}}
+.focus .slot{border-color:#b98d3a}
+.slot.on{border-color:var(--hi);box-shadow:inset 0 0 0 1px rgba(255,228,156,.3),0 0 0 3px rgba(240,192,88,.28)}
+.slot.on::after{content:"";position:absolute;left:32%;right:32%;bottom:16%;height:3px;border-radius:2px;background:var(--hi);animation:blink 1.1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.wrong .slot{border-color:var(--red);color:#ffb3b3}
+.right .slot{border-color:var(--hi);color:#fff7df;text-shadow:0 0 18px rgba(255,214,120,.95)}
+.code-input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;font-size:16px;caret-color:transparent;cursor:pointer}
+.as{margin:0;font-size:15px;color:var(--mute)}
+.as b{color:var(--ink);overflow-wrap:anywhere}
+.link{min-height:44px;padding:0 6px;border:0;background:none;color:var(--hi);font:700 15px var(--sans);text-decoration:underline;text-decoration-color:rgba(255,228,156,.45);text-underline-offset:4px;cursor:pointer}
+.link:disabled{opacity:.4;cursor:default}
+.win-title{position:relative;margin:0;font:900 clamp(28px,min(9.2vw,9vh),84px)/1.04 var(--serif);letter-spacing:0;background:linear-gradient(100deg,#c08a2e,#ffe9a8 20%,#f0c058 38%,#fff8e1 50%,#f0c058 62%,#c48a2a);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.win-title::before{content:attr(data-text);position:absolute;inset:0;z-index:-1;text-shadow:0 0 34px rgba(255,190,80,.6),0 3px 0 rgba(0,0,0,.45)}
+.win-lead{max-width:none;color:var(--ink)}
+.winner{margin:4px 0 0;padding:12px 24px;border:1px solid rgba(240,192,88,.5);border-radius:14px;background:linear-gradient(180deg,rgba(240,192,88,.18),rgba(240,192,88,.05));font:700 clamp(18px,2.6vw,24px)/1.3 var(--sans);overflow-wrap:anywhere}
+.winner span{color:var(--hi)}
+.meta{margin:0;font-size:14px;color:var(--mute)}
+.ghost{min-height:44px;padding:0 20px;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:transparent;color:var(--mute);font:600 15px var(--sans);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.ghost:hover{color:var(--ink);border-color:rgba(255,255,255,.45)}
+.ghost.armed{background:var(--gold);border-color:var(--gold);color:#2a1903}
+.win.enter .win-title{animation:pop .9s cubic-bezier(.2,1.3,.35,1) .55s both,shine 2.6s ease-in-out 1.6s 2}
+.win.enter .win-lead{animation:rise .6s ease .9s both}
+.win.enter .winner{animation:rise .6s ease 1.1s both}
+.win.enter .meta,.win.enter .ghost{animation:rise .6s ease 1.3s both}
+@keyframes pop{from{opacity:0;transform:scale(.55)}60%{opacity:1;transform:scale(1.05)}}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+#confetti{position:fixed;inset:0;z-index:5;width:100%;height:100%;pointer-events:none}
+.flash{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(60% 50% at 50% 32%,rgba(255,244,214,.95),rgba(255,196,84,.35) 45%,transparent 75%)}
+.flash.go{animation:flash 1.2s ease-out}
+@keyframes flash{12%{opacity:.85}}
+@media (max-width:560px){.steps li:not(.now) span{display:none}.btn{width:100%;max-width:420px}}
+@media (max-width:380px){.brand span{display:none}}
+@media (max-height:560px) and (orientation:landscape){.screen .vault{--v:104px!important}h1{font-size:32px}.win-title{font-size:38px}.slot{height:64px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="gFrame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e3a57"/><stop offset="1" stop-color="#0a0f1a"/></linearGradient>
+<linearGradient id="gEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#aebbd8"/><stop offset=".45" stop-color="#3a4762" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+<linearGradient id="gSteel" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#5a6a8e"/><stop offset=".45" stop-color="#2d3954"/><stop offset="1" stop-color="#131a2a"/></linearGradient>
+<radialGradient id="gSheen" cx=".32" cy=".26" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="gBrass" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff3c4"/><stop offset=".4" stop-color="#e8b64c"/><stop offset="1" stop-color="#7a4e12"/></radialGradient>
+<linearGradient id="gBrassL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6a0"/><stop offset=".5" stop-color="#d9a03a"/><stop offset="1" stop-color="#8a5a16"/></linearGradient>
+<linearGradient id="gBolt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4dcee"/><stop offset=".5" stop-color="#7d8aa6"/><stop offset="1" stop-color="#3a4560"/></linearGradient>
+<radialGradient id="gLight" cx=".5" cy=".48" r=".5"><stop offset="0" stop-color="#fffbec"/><stop offset=".35" stop-color="#ffe6a0"/><stop offset=".75" stop-color="#e99f35"/><stop offset="1" stop-color="#5a3208"/></radialGradient>
+<linearGradient id="gTrophy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7cd62"/><stop offset=".55" stop-color="#c98a24"/><stop offset="1" stop-color="#83520f"/></linearGradient>
+</defs>
+</svg>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="#f0c058" stroke-width="1.6"/><circle cx="14" cy="11.5" r="3.6" fill="#f0c058"/><path d="M12.2 13.5h3.6l1.3 7.5h-6.2z" fill="#f0c058"/></svg>
+    <span>Escape Room</span>
+  </div>
+  <ol class="steps" aria-label="Fortschritt">
+    <li class="now" aria-current="step"><i></i><span>Team</span></li>
+    <li><i></i><span>Code</span></li>
+    <li><i></i><span>Ausgang</span></li>
+  </ol>
+</header>
+
+<main id="stage">
+  <section id="s-team" class="screen" aria-labelledby="teamTitle">
+    <div class="vault" aria-hidden="true"></div>
+    <h1 id="teamTitle" tabindex="-1">Willkommen beim Escape Room!</h1>
+    <form id="teamForm" class="form" novalidate autocomplete="off">
+      <label class="lead" for="team">Bitte gebt euren Teamnamen ein.</label>
+      <input id="team" class="field" type="text" name="team" maxlength="30" placeholder="z. B. Die Codeknacker" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" aria-describedby="teamMsg">
+      <p id="teamMsg" class="msg" role="alert"></p>
+      <button class="btn" type="submit">Weiter <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </form>
+  </section>
+
+  <section id="s-code" class="screen" hidden aria-labelledby="codeTitle">
+    <h1 id="codeTitle" tabindex="-1">Fast geschafft!</h1>
+    <form id="codeForm" class="form" novalidate autocomplete="off">
+      <label class="lead" for="code">Gebt den Code ein, den ihr im Escape Room herausgefunden habt.</label>
+      <div class="lock" id="lock">
+        <div class="lock-top" aria-hidden="true"><span class="led"></span><span id="lockState">Gesperrt</span></div>
+        <div class="slotwrap">
+          <div class="slots" aria-hidden="true"><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span></div>
+          <input id="code" class="code-input" type="text" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-describedby="codeMsg" data-lpignore="true" data-1p-ignore data-form-type="other">
+        </div>
+      </div>
+      <p id="codeMsg" class="msg" role="alert"></p>
+      <button id="codeBtn" class="btn" type="submit">Weiter <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </form>
+    <p class="as">Ihr spielt als <b id="teamChip"></b>. <button type="button" class="link" id="changeTeam">Namen ändern</button></p>
+  </section>
+
+  <section id="s-win" class="screen win" hidden aria-labelledby="winTitle">
+    <div class="vault" aria-hidden="true"></div>
+    <h1 id="winTitle" class="win-title" data-text="HERZLICHEN GLÜCKWUNSCH!" tabindex="-1">HERZLICHEN GLÜCKWUNSCH!</h1>
+    <p class="lead win-lead">Ihr habt den Escape Room erfolgreich gemeistert!</p>
+    <p class="winner"><span id="winName">Team</span>, ihr habt gewonnen!</p>
+    <p class="meta" id="winMeta"></p>
+    <button type="button" class="ghost" id="restart">Neues Spiel starten</button>
+  </section>
+</main>
+
+<div class="flash" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const KEY = 'escape-room-finale';
+/* Der richtige Code steht nicht im Quelltext, nur sein Hash.
+   Neuen Code setzen: in der Browser-Konsole escapeHash("1234") ausführen und das Ergebnis bei CODE_HASH eintragen. */
+const CODE_HASH = 'mqlaok';
+const hash = s => { let h = 0x811c9dc5; for (const ch of 'tresor:' + s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); };
+window.escapeHash = hash;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const fine = matchMedia('(pointer: fine)');
+const order = ['team', 'code', 'win'];
+const screens = { team: $('#s-team'), code: $('#s-code'), win: $('#s-win') };
+const teamForm = $('#teamForm'), teamIn = $('#team'), teamMsg = $('#teamMsg');
+const codeForm = $('#codeForm'), codeIn = $('#code'), codeMsg = $('#codeMsg'), codeBtn = $('#codeBtn');
+const lock = $('#lock'), lockState = $('#lockState'), slots = $$('.slot'), restart = $('#restart'), changeTeam = $('#changeTeam');
+let state = { step: 'team', team: '', wonAt: 0 }, cur = null, busy = false, timers = [], armT = 0;
+
+const later = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+/* Gleiche Meldung zweimal: ein geschütztes Leerzeichen ändert den Text, damit Screenreader sie erneut vorlesen */
+const say = (el, text, kind) => { el.className = 'msg ' + kind; el.textContent = el.textContent === text ? text + ' ' : text; };
+const hush = el => { el.className = 'msg'; el.textContent = ''; };
+const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
+const teamLabel = t => /^team(\s|-|$)/i.test(t) ? t.replace(/^team/i, 'Team') : 'Team ' + t;
+
+/* Tresor: Rahmen mit Licht und Pokal dahinter, davor die Tür, die sich öffnet */
+const around = (n, off, fn) => Array.from({ length: n }, (_, i) => fn(off + i * 360 / n)).join('');
+const vaultSVG = () => `<div class="rays"><i></i></div>
+<svg class="frame" viewBox="0 0 320 320" focusable="false">
+<circle cx="167" cy="171" r="155" fill="#000" opacity=".45"/>
+<circle cx="160" cy="160" r="156" fill="url(#gFrame)"/>
+<circle cx="160" cy="160" r="154.5" fill="none" stroke="url(#gEdge)" stroke-width="3"/>
+${around(12, 15, a => `<circle cx="160" cy="12" r="4.2" fill="url(#gBrass)" transform="rotate(${a} 160 160)"/>`)}
+<rect x="7" y="96" width="26" height="32" rx="6" fill="url(#gBrassL)" stroke="#6a440e"/>
+<rect x="7" y="192" width="26" height="32" rx="6" fill="url(#gBrassL)" stroke="#6a440e"/>
+<circle cx="160" cy="160" r="130" fill="#02040a"/>
+<circle cx="160" cy="160" r="123" fill="url(#gLight)"/>
+<g stroke="#4a2f08" stroke-width="1.6">
+<path d="M128 120c-20 0-22 30 4 34M192 120c20 0 22 30-4 34" fill="none" stroke="url(#gTrophy)" stroke-width="7" stroke-linecap="round"/>
+<path d="M128 112h64v18c0 26-14 42-32 44c-18-2-32-18-32-44z" fill="url(#gTrophy)"/>
+<path d="M153 172h14v22h-14z" fill="url(#gTrophy)"/>
+<rect x="136" y="192" width="48" height="9" rx="3" fill="url(#gTrophy)"/>
+<rect x="128" y="200" width="64" height="13" rx="3" fill="#6a440e"/>
+<path d="M160 126l4.1 8.3 9.2 1.3-6.6 6.5 1.6 9.1-8.3-4.3-8.3 4.3 1.6-9.1-6.6-6.5 9.2-1.3z" fill="#fff4cc" stroke="none"/>
+<path d="M135 117v12c0 13 4 23 11 30" fill="none" stroke="#fff6d6" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>
+</g>
+</svg>
+<svg class="door" viewBox="0 0 320 320" focusable="false">
+${around(8, 22.5, a => `<g transform="rotate(${a} 160 160)"><rect class="bolt" x="266" y="153" width="38" height="14" rx="3" fill="url(#gBolt)" stroke="#1a2133"/></g>`)}
+<circle cx="160" cy="160" r="126" fill="url(#gSteel)"/>
+<circle cx="160" cy="160" r="126" fill="url(#gSheen)"/>
+<circle cx="160" cy="160" r="124.5" fill="none" stroke="url(#gEdge)" stroke-width="3"/>
+<circle cx="160" cy="160" r="106" fill="none" stroke="#0a0f1a" stroke-width="4"/>
+<circle cx="160" cy="160" r="103" fill="none" stroke="#8291b3" stroke-opacity=".35"/>
+<circle class="lamp-glow" cx="160" cy="75" r="13"/>
+<circle class="lamp" cx="160" cy="75" r="6" stroke="#0a0f1a" stroke-width="2"/>
+<g class="wheel">
+${around(3, 0, a => `<g transform="rotate(${a} 160 160)"><rect x="155" y="100" width="10" height="60" rx="4" fill="url(#gBrassL)" stroke="#6a440e"/><circle cx="160" cy="100" r="10" fill="url(#gBrass)" stroke="#6a440e"/></g>`)}
+<circle cx="164" cy="165" r="46" fill="none" stroke="#05080e" stroke-width="9" opacity=".5"/>
+<circle cx="160" cy="160" r="46" fill="none" stroke="url(#gBrassL)" stroke-width="6.5"/>
+<circle cx="160" cy="160" r="19" fill="url(#gBrass)" stroke="#6a440e"/>
+<circle cx="160" cy="160" r="6" fill="#5a3a0c"/>
+</g>
+<rect x="90" y="228" width="140" height="32" rx="5" fill="url(#gBrassL)" stroke="#6a440e"/>
+<circle cx="99" cy="244" r="2.3" fill="#6a440e"/><circle cx="221" cy="244" r="2.3" fill="#6a440e"/>
+<text class="plate-hl" x="160" y="250.3"></text><text class="plate-text" x="160" y="249"></text>
+</svg>`;
+$$('.vault').forEach(v => { v.innerHTML = vaultSVG(); });
+
+const setPlate = name => {
+  const t = (name || '').replace(/\s+/g, ' ').trim().toUpperCase();
+  const shown = t ? (t.length > 22 ? t.slice(0, 21) + '…' : t) : 'EUER TEAM';
+  const size = Math.min(15, 124 / (shown.length * .8)).toFixed(1) + 'px';
+  $$('.plate-text, .plate-hl').forEach(el => { el.textContent = shown; el.style.fontSize = size; el.classList.toggle('empty', !t); });
+};
+
+const renderSlots = () => {
+  const v = codeIn.value, focused = document.activeElement === codeIn;
+  slots.forEach((s, i) => {
+    const d = v[i] || '';
+    if (s.dataset.d !== d) {
+      s.dataset.d = d;
+      if (d) { const sp = document.createElement('span'); sp.className = 'd'; sp.textContent = d; s.replaceChildren(sp); } else s.replaceChildren();
+    }
+    s.classList.toggle('on', focused && !busy && i === v.length);
+  });
+};
+
+const setSteps = step => {
+  const k = order.indexOf(step);
+  $$('.steps li').forEach((li, i) => {
+    li.className = i < k ? 'done' : i === k ? 'now' : '';
+    if (i === k) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+  });
+};
+
+/* Konfetti auf einem Canvas: Kanonen aus den unteren Ecken, ein Stoß aus dem Tresor, dann Regen */
+const confetti = (() => {
+  const cv = $('#confetti'), cx = cv.getContext('2d');
+  const COLORS = ['#f0c058', '#ffe49c', '#d4952c', '#fff4d6', '#6ea8ff', '#a98bff', '#8fe3ff'];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  let parts = [], raf = 0, last = 0, rainUntil = 0, dpr = 1, W = 0, H = 0;
+  const fit = () => { dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); };
+  const make = (x, y, ang, sp) => ({ x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, w: rnd(6, 11), h: rnd(9, 16), r: rnd(0, 6.3), vr: rnd(-8, 8), t: rnd(0, 6.3), vt: rnd(5, 11), sw: rnd(15, 45), c: COLORS[Math.random() * COLORS.length | 0], o: Math.random() < .2 });
+  const clear = () => { cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); };
+  const draw = p => {
+    const c = Math.cos(p.r), s = Math.sin(p.r), f = Math.cos(p.t);
+    cx.setTransform(c * dpr, s * dpr, -s * f * dpr, c * f * dpr, p.x * dpr, p.y * dpr);
+    cx.fillStyle = p.c;
+    if (p.o) { cx.beginPath(); cx.arc(0, 0, p.w / 2, 0, 6.2832); cx.fill(); } else cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+  };
+  const tick = ts => {
+    const dt = last ? Math.min(.034, (ts - last) / 1000) : .016; last = ts;
+    if (ts < rainUntil && parts.length < 650) for (let i = 0; i < 2; i++) parts.push(make(rnd(0, W), -16, Math.PI / 2 + rnd(-.4, .4), rnd(40, 160)));
+    const drag = Math.exp(-1.6 * dt), settle = Math.exp(-5 * dt);
+    clear();
+    parts = parts.filter(p => p.y < H + 30 && p.x > -80 && p.x < W + 80);
+    for (const p of parts) {
+      p.vx *= drag; p.vy = p.vy * drag + 900 * dt;
+      if (p.vy > 240) p.vy = 240 + (p.vy - 240) * settle;
+      p.t += p.vt * dt; p.r += p.vr * dt;
+      p.x += (p.vx + Math.sin(p.t) * p.sw) * dt; p.y += p.vy * dt;
+      draw(p);
+    }
+    if (parts.length || ts < rainUntil) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; clear(); }
+  };
+  const run = () => { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
+  const burst = (x, y, n, dir, spread, sp) => { if (!W) fit(); for (let i = 0; i < n && parts.length < 700; i++) parts.push(make(x, y, dir + rnd(-spread, spread) / 2, sp * rnd(.45, 1.05))); run(); };
+  addEventListener('resize', () => { if (raf) fit(); });
+  return {
+    burst,
+    cannons(from) {
+      fit(); const v = H * 1.9;
+      burst(-8, H * .92, 130, -Math.PI * .32, .7, v); burst(W + 8, H * .92, 130, -Math.PI * .68, .7, v);
+      if (from) { const b = from.getBoundingClientRect(); burst(b.left + b.width / 2, b.top + b.height / 2, 90, -Math.PI / 2, Math.PI * 1.7, 950); }
+    },
+    rain(ms) { if (!W) fit(); rainUntil = performance.now() + ms; run(); },
+    still() { fit(); clear(); for (let i = 0; i < 120; i++) draw(make(rnd(0, W), rnd(0, H), 0, 0)); },
+    stop() { parts = []; rainUntil = 0; if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; clear(); }
+  };
+})();
+
+const flash = () => { const f = $('.flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); };
+const celebrate = () => {
+  const v = $('.vault', screens.win);
+  v.classList.remove('unlock', 'open'); document.body.classList.remove('lit'); confetti.stop();
+  if (reduce.matches) { v.classList.add('unlock', 'open'); document.body.classList.add('lit'); confetti.still(); return; }
+  later(() => v.classList.add('unlock'), 350);
+  later(() => { v.classList.add('open'); flash(); }, 1250);
+  later(() => { document.body.classList.add('lit'); confetti.cannons(v); }, 1500);
+  later(() => confetti.rain(4500), 2200);
+};
+
+const disarm = () => { clearTimeout(armT); restart.classList.remove('armed'); restart.textContent = 'Neues Spiel starten'; };
+const enter = {
+  team() {
+    document.body.classList.remove('lit'); confetti.stop(); disarm();
+    teamIn.value = state.team; teamIn.classList.remove('bad'); hush(teamMsg); setPlate(state.team);
+    if (fine.matches) later(() => teamIn.focus({ preventScroll: true }), 600);
+  },
+  code() {
+    document.body.classList.remove('lit'); confetti.stop();
+    busy = false; codeIn.value = ''; codeIn.readOnly = false; codeBtn.disabled = false; changeTeam.disabled = false;
+    lock.classList.remove('right', 'wrong'); lockState.textContent = 'Gesperrt'; hush(codeMsg);
+    $('#teamChip').textContent = state.team; setPlate(state.team); renderSlots();
+    if (fine.matches) later(() => codeIn.focus({ preventScroll: true }), 600);
+  },
+  win() {
+    disarm(); setPlate(state.team);
+    $('#winName').textContent = teamLabel(state.team);
+    const d = new Date(state.wonAt || Date.now());
+    $('#winMeta').textContent = 'Entkommen am ' + d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' um ' + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr';
+    celebrate();
+    later(() => $('#winTitle').focus({ preventScroll: true }), 400);
+  }
+};
+
+/* Seitenwechsel: die alte Seite blendet aus, die neue ein; alles bleibt in derselben Website */
+const go = (step, boot) => {
+  timers.forEach(clearTimeout); timers = [];
+  $$('.screen.leave').forEach(s => { s.hidden = true; s.classList.remove('leave'); s.inert = false; });
+  const to = screens[step], from = cur ? screens[cur] : null;
+  if (boot) Object.values(screens).forEach(s => { s.hidden = s !== to; });
+  if (from && from !== to) {
+    from.classList.remove('enter'); from.classList.add('leave'); from.inert = true;
+    later(() => { from.hidden = true; from.classList.remove('leave'); from.inert = false; }, reduce.matches ? 0 : 430);
+  }
+  to.hidden = false; to.inert = false; to.classList.remove('leave', 'enter'); void to.offsetWidth; to.classList.add('enter');
+  cur = state.step = step; save(); setSteps(step);
+  if (!boot && scrollY > 0) scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+  enter[step]();
+};
+
+teamIn.addEventListener('input', () => { setPlate(teamIn.value); if (teamIn.value.trim()) { hush(teamMsg); teamIn.classList.remove('bad'); } });
+teamForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = teamIn.value.replace(/\s+/g, ' ').trim();
+  if (!name) { teamIn.value = ''; teamIn.classList.add('bad'); say(teamMsg, 'Bitte gebt zuerst euren Teamnamen ein.', 'err'); shake(teamIn); teamIn.focus(); return; }
+  state.team = name; go('code');
+});
+
+const toEnd = () => { const n = codeIn.value.length; try { codeIn.setSelectionRange(n, n); } catch (e) {} };
+codeIn.addEventListener('input', () => {
+  const v = codeIn.value.replace(/\D/g, '').slice(0, 4);
+  if (v !== codeIn.value) codeIn.value = v;
+  renderSlots();
+  if (v.length === 4 && !fine.matches) codeIn.blur();
+});
+codeIn.addEventListener('focus', () => { lock.classList.add('focus'); renderSlots(); setTimeout(toEnd); });
+codeIn.addEventListener('blur', () => { lock.classList.remove('focus'); renderSlots(); });
+codeIn.addEventListener('click', toEnd);
+codeIn.addEventListener('keydown', e => { if (['ArrowLeft', 'ArrowUp', 'Home'].includes(e.key)) e.preventDefault(); });
+codeForm.addEventListener('submit', e => {
+  e.preventDefault();
+  if (busy) return;
+  const v = codeIn.value;
+  if (v.length < 4) { say(codeMsg, 'Bitte gebt alle vier Ziffern ein.', 'err'); shake(lock); codeIn.focus(); return; }
+  if (hash(v) !== CODE_HASH) {
+    busy = true; renderSlots();
+    say(codeMsg, 'Leider ist der Code falsch. Versucht es erneut!', 'err');
+    lock.classList.add('wrong'); shake(lock);
+    later(() => { busy = false; lock.classList.remove('wrong'); codeIn.value = ''; renderSlots(); if (fine.matches) codeIn.focus(); }, 800);
+    return;
+  }
+  busy = true; codeIn.readOnly = true; codeBtn.disabled = true; changeTeam.disabled = true; codeIn.blur();
+  lock.classList.add('right'); lockState.textContent = 'Entriegelt';
+  say(codeMsg, 'Richtig! Der Tresor öffnet sich …', 'ok');
+  state.wonAt = Date.now(); save();
+  later(() => go('win'), 1200);
+});
+changeTeam.addEventListener('click', () => go('team'));
+
+restart.addEventListener('click', () => {
+  if (!restart.classList.contains('armed')) { restart.classList.add('armed'); restart.textContent = 'Wirklich? Nochmal drücken'; armT = setTimeout(disarm, 4000); return; }
+  disarm(); state = { step: 'team', team: '', wonAt: 0 }; go('team');
+});
+$('#stage').addEventListener('pointerdown', e => {
+  if (cur !== 'win' || reduce.matches || e.target.closest('button')) return;
+  confetti.burst(e.clientX, e.clientY, 36, -Math.PI / 2, Math.PI * 1.2, 760);
+});
+
+const start = data => {
+  const s = Object.assign({}, load(), data && data.step ? data : {});
+  state = { step: order.includes(s.step) ? s.step : 'team', team: typeof s.team === 'string' ? s.team.slice(0, 30) : '', wonAt: Number(s.wonAt) || 0 };
+  if (!state.team.trim()) state.step = 'team';
+  if (state.step === 'win' && !state.wonAt) state.step = 'code';
+  go(state.step, true);
+};
+window.claude?.hot?.snapshot?.(() => state);
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
