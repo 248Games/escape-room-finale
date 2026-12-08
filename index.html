@@ -212,7 +212,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const KEY = 'escape-room-finale';
 /* Der richtige Code steht nicht im Quelltext, nur sein Hash.
    Neuen Code setzen: in der Browser-Konsole escapeHash("1234") ausführen und das Ergebnis bei CODE_HASH eintragen. */
-const CODE_HASH = 'mqlaok';
+const CODE_HASH = '11usyov';
 const hash = s => { let h = 0x811c9dc5; for (const ch of 'tresor:' + s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); };
 window.escapeHash = hash;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
