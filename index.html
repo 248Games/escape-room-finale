@@ -3,24 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070b14">
+<meta name="theme-color" content="#08130d">
 <title>Escape Room Finale</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Manrope:wght@500;600;700;800&display=swap">
 <style>
 /* VOICE   occasion: the tense last minute of a game, then a party
-   IDEA    the room's last obstacle, a round steel vault door with a brass nameplate and a combination lock
-   PICTURE the vault in SVG with the team name engraved live, the lock's four brass digit drums, then the door swinging open on light, a trophy and confetti
-   COLOUR  blue-black room in every theme, steel-blue metal, brass gold as the one accent, red and green lock lamps
-   TYPE    Cinzel for engraved titles and digits, Manrope for everything else
+   IDEA    the room's last obstacle, a round wooden door set in a mossy stone arch deep in a night forest, with a carved name sign and a combination lock
+   PICTURE the forest door in SVG with the team name carved live, the lock's four digit drums in a wooden board, then the door swinging open on light, a trophy and falling leaves
+   COLOUR  dark pine-green night in every theme, bark and stone, moss green, lantern gold as the one accent, red and green lock lamps, fireflies
+   TYPE    Cinzel for carved titles and digits, Manrope for everything else
    LAYOUT  one centred column per screen (picture, title, prompt, control, button); the picture is sized by screen height so phones keep it all in view */
-:root{color-scheme:dark;--bg:#070b14;--ink:#f4ecda;--mute:#aab4cb;--gold:#f0c058;--hi:#ffe49c;--red:#ff6b6b;--green:#3ddc8e;--focus:#a3b8ff;--serif:Cinzel,"Trajan Pro",Georgia,serif;--sans:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root{color-scheme:dark;--bg:#08130d;--ink:#f3eedb;--mute:#aebda8;--gold:#f0c058;--hi:#ffe49c;--moss:#7fae5a;--red:#ff6b6b;--green:#3ddc8e;--focus:#c5ea8a;--serif:Cinzel,"Trajan Pro",Georgia,serif;--sans:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{height:100%;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:hidden;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(60% 50% at 50% 0%,rgba(255,206,120,.16),transparent 72%),radial-gradient(130% 95% at 50% 45%,transparent 50%,rgba(0,0,0,.7)),linear-gradient(180deg,#0c1426,#070b14 55%,#04070d)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(70% 48% at 50% -6%,rgba(214,238,168,.17),transparent 72%),radial-gradient(130% 95% at 50% 45%,transparent 50%,rgba(0,0,0,.7)),linear-gradient(180deg,#112a1d,#08130d 58%,#050b07)}
+/* Wald im Hintergrund: Lichtstreifen durch das Blätterdach, Baumreihen unten, Glühwürmchen */
+.beams{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent 16%,rgba(226,244,186,.06) 21%,transparent 27%),linear-gradient(96deg,transparent 44%,rgba(226,244,186,.05) 49%,transparent 55%),linear-gradient(104deg,transparent 64%,rgba(226,244,186,.045) 68%,transparent 74%);-webkit-mask:linear-gradient(180deg,#000,transparent 78%);mask:linear-gradient(180deg,#000,transparent 78%);animation:breathe 9s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.55}}
+.forest{position:fixed;left:0;right:0;bottom:0;z-index:-1;height:clamp(140px,36vh,440px);pointer-events:none}
+.forest svg,.canopy svg{display:block;width:100%;height:100%}
+.canopy{position:fixed;top:0;z-index:-1;width:clamp(150px,28vw,360px);height:clamp(90px,20vh,230px);pointer-events:none}
+.canopy.l{left:0}
+.canopy.r{right:0;transform:scaleX(-1)}
+.fireflies{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.fireflies i{position:absolute;width:5px;height:5px;border-radius:50%;background:#f3ffb0;box-shadow:0 0 6px 2px rgba(228,255,140,.75),0 0 20px 7px rgba(196,240,96,.22);opacity:.7;animation:drift var(--d) ease-in-out var(--dl) infinite alternate,glimmer var(--b) ease-in-out var(--dl) infinite}
+@keyframes drift{to{transform:translate(var(--x),var(--y))}}
+@keyframes glimmer{0%,100%{opacity:.12}50%{opacity:.95}}
 .glow{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.6s ease;background:radial-gradient(55% 45% at 50% 30%,rgba(255,190,80,.3),transparent 72%)}
 .lit .glow{opacity:1}
 .grain{position:fixed;inset:0;z-index:7;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -31,11 +43,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 .steps{display:flex;align-items:center;gap:8px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--mute)}
 .steps li{display:flex;align-items:center;gap:8px}
 .steps li+li::before{content:"";width:clamp(10px,3vw,28px);height:1px;background:rgba(255,255,255,.22)}
-.steps i{width:12px;height:12px;flex:none;border-radius:50%;border:1.5px solid rgba(255,255,255,.35)}
+.steps i{width:12px;height:12px;flex:none;border-radius:50% 0;border:1.5px solid rgba(255,255,255,.35)}
 .steps .done,.steps .now{color:var(--ink)}
 .steps .now{font-weight:700}
 .steps .done i{border-color:var(--gold);background:var(--gold)}
-.steps .now i{border-color:var(--gold);background:radial-gradient(circle,var(--gold) 0 2.5px,transparent 3px);box-shadow:0 0 0 3px rgba(240,192,88,.2)}
+.steps .now i{border-color:var(--gold);background:radial-gradient(circle,var(--gold) 0 2.5px,transparent 3px);box-shadow:0 0 0 3px rgba(240,192,88,.2),0 0 12px rgba(240,192,88,.45)}
 main{flex:1;display:grid;align-content:center;justify-items:center;padding:clamp(6px,2vh,28px) max(5vw,16px) max(clamp(28px,6vh,64px),env(safe-area-inset-bottom));overflow-x:hidden;overflow-x:clip}
 .screen{grid-area:1/1;position:relative;z-index:0;width:min(100%,640px);display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.2vh,20px);text-align:center}
 .screen.win{width:min(100%,1100px)}
@@ -47,8 +59,8 @@ h1{margin:0;font:800 clamp(28px,7.4vw,58px)/1.05 var(--serif);letter-spacing:-.0
 h1:focus{outline:none}
 .lead{margin:0;max-width:34ch;font-size:clamp(17px,2.2vw,20px);color:var(--mute);text-wrap:balance}
 .form{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
-.field{width:min(100%,420px);height:60px;padding:0 18px;border:2px solid rgba(240,192,88,.45);border-radius:16px;background:#0a101d;color:var(--ink);font:700 20px var(--sans);text-align:center;box-shadow:inset 0 2px 10px rgba(0,0,0,.6);transition:border-color .2s,box-shadow .2s}
-.field::placeholder{color:#717c95;font-weight:500}
+.field{width:min(100%,420px);height:60px;padding:0 18px;border:2px solid rgba(143,190,100,.55);border-radius:16px;background:#0a1710;color:var(--ink);font:700 20px var(--sans);text-align:center;box-shadow:inset 0 2px 10px rgba(0,0,0,.6);transition:border-color .2s,box-shadow .2s}
+.field::placeholder{color:#7d8f7a;font-weight:500}
 .field:focus{outline:none;border-color:var(--gold);box-shadow:inset 0 2px 10px rgba(0,0,0,.6),0 0 0 4px rgba(240,192,88,.2)}
 .field.bad{border-color:var(--red)}
 .msg{min-height:1.55em;margin:0;font-weight:700}
@@ -76,17 +88,18 @@ h1:focus{outline:none}
 .lamp-glow{opacity:.35}
 .unlock .lamp,.unlock .lamp-glow{fill:var(--green)}
 .plate-text,.plate-hl{font-family:var(--serif);font-weight:800;text-anchor:middle}
-.plate-text{fill:#3b2608}
-.plate-hl{fill:#fff1c2;opacity:.55}
+.plate-text{fill:#2e1a07}
+.plate-hl{fill:#ffe9c2;opacity:.45}
 .plate-text.empty,.plate-hl.empty{opacity:.4}
 .rays{position:absolute;inset:-62%;z-index:-1;opacity:0;pointer-events:none;transition:opacity 1.4s ease;-webkit-mask:radial-gradient(closest-side,#000 22%,transparent);mask:radial-gradient(closest-side,#000 22%,transparent)}
-.rays i{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,212,120,.42) 0deg 5deg,transparent 5deg 15deg);animation:spin 50s linear infinite paused}
+.rays i{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,220,130,.4) 0deg 5deg,transparent 5deg 15deg);animation:spin 50s linear infinite paused}
 .screen:not(.win) .rays{display:none}
 .lit .rays{opacity:1}
 .lit .rays i{animation-play-state:running}
 @keyframes spin{to{transform:rotate(1turn)}}
-.lock{position:relative;width:min(100%,440px);margin-top:4px;padding:16px clamp(14px,4vw,26px) clamp(18px,4vw,26px);border:1px solid #44527a;border-radius:24px;background:radial-gradient(circle at 15px 15px,#e9c46a 0 2.5px,#5a3d0e 3px 4px,transparent 4.5px),radial-gradient(circle at calc(100% - 15px) 15px,#e9c46a 0 2.5px,#5a3d0e 3px 4px,transparent 4.5px),radial-gradient(circle at 15px calc(100% - 15px),#e9c46a 0 2.5px,#5a3d0e 3px 4px,transparent 4.5px),radial-gradient(circle at calc(100% - 15px) calc(100% - 15px),#e9c46a 0 2.5px,#5a3d0e 3px 4px,transparent 4.5px),linear-gradient(165deg,#36456a,#1b2539 55%,#111827);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 6px #0a0f1b,0 0 0 7px rgba(240,192,88,.4),0 40px 70px -28px #000}
-.lock-top{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px;font-size:14px;font-weight:700;color:var(--mute)}
+.lock{position:relative;width:min(100%,440px);margin-top:4px;padding:16px clamp(14px,4vw,26px) clamp(18px,4vw,26px);border:1px solid #8a6238;border-radius:24px;background:radial-gradient(circle at 15px 15px,#9a9183 0 2.5px,#1a120a 3px 4px,transparent 4.5px),radial-gradient(circle at calc(100% - 15px) 15px,#9a9183 0 2.5px,#1a120a 3px 4px,transparent 4.5px),radial-gradient(circle at 15px calc(100% - 15px),#9a9183 0 2.5px,#1a120a 3px 4px,transparent 4.5px),radial-gradient(circle at calc(100% - 15px) calc(100% - 15px),#9a9183 0 2.5px,#1a120a 3px 4px,transparent 4.5px),repeating-linear-gradient(178deg,rgba(255,226,180,.045) 0 2px,transparent 2px 9px,rgba(0,0,0,.08) 9px 11px,transparent 11px 17px),linear-gradient(165deg,#6e4a2a,#452c17 55%,#2a1a0d);box-shadow:inset 0 1px 0 rgba(255,226,180,.22),inset 0 -3px 0 rgba(0,0,0,.25),0 0 0 6px #0a140e,0 0 0 7px rgba(127,174,90,.55),0 40px 70px -28px #000}
+.lock::before{content:"";position:absolute;left:-14px;top:-12px;width:74px;height:30px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 30'%3E%3Cpath d='M4 22C14 10 30 6 52 9' fill='none' stroke='%233d6a2c' stroke-width='2.2' stroke-linecap='round'/%3E%3Cg fill='%236ea64a'%3E%3Cpath d='M12 15q-2-10 8-12q1 9-8 12z'/%3E%3Cpath d='M26 10q6-9 15-4q-7 7-15 4z' fill='%2386b85a'/%3E%3Cpath d='M20 13q3 10-5 15q-3-9 5-15z' fill='%234f8a3c'/%3E%3Cpath d='M42 8q8-5 14 2q-8 5-14-2z'/%3E%3Cpath d='M34 9q1 10-7 13q-2-9 7-13z' fill='%234f8a3c'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
+.lock-top{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px;font-size:14px;font-weight:700;color:#ead9b8}
 .led{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(0,0,0,.4),0 0 14px 3px rgba(255,107,107,.6);animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.45}}
 .right .led{background:var(--green);box-shadow:0 0 0 3px rgba(0,0,0,.4),0 0 18px 4px rgba(61,220,142,.7);animation:none}
@@ -94,7 +107,7 @@ h1:focus{outline:none}
 .wrong .lock-top{color:#ffb3b3}
 .slotwrap{position:relative}
 .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2.4vw,14px)}
-.slot{position:relative;display:grid;place-items:center;height:clamp(78px,22vw,108px);overflow:hidden;border:2px solid #8f6a24;border-radius:12px;background:linear-gradient(180deg,#020409,#1a2335 28%,#2c3854 50%,#1a2335 72%,#020409);box-shadow:inset 0 0 0 1px rgba(255,228,156,.18);color:var(--hi);font:800 clamp(40px,11vw,60px)/1 var(--serif);transition:border-color .2s,color .2s,box-shadow .2s}
+.slot{position:relative;display:grid;place-items:center;height:clamp(78px,22vw,108px);overflow:hidden;border:2px solid #8f6a24;border-radius:12px;background:linear-gradient(180deg,#080402,#22150b 28%,#3a2513 50%,#22150b 72%,#080402);box-shadow:inset 0 0 0 1px rgba(255,228,156,.18),inset 0 6px 12px rgba(0,0,0,.45);color:var(--hi);font:800 clamp(40px,11vw,60px)/1 var(--serif);transition:border-color .2s,color .2s,box-shadow .2s}
 .slot .d{display:block;animation:roll .34s cubic-bezier(.2,.9,.3,1.25)}
 @keyframes roll{from{opacity:0;transform:translateY(-75%)}}
 .focus .slot{border-color:#b98d3a}
@@ -137,22 +150,32 @@ h1:focus{outline:none}
 <body>
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
 <defs>
-<linearGradient id="gFrame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e3a57"/><stop offset="1" stop-color="#0a0f1a"/></linearGradient>
-<linearGradient id="gEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#aebbd8"/><stop offset=".45" stop-color="#3a4762" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
-<linearGradient id="gSteel" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#5a6a8e"/><stop offset=".45" stop-color="#2d3954"/><stop offset="1" stop-color="#131a2a"/></linearGradient>
+<linearGradient id="gFrame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#66715c"/><stop offset=".5" stop-color="#3a4234"/><stop offset="1" stop-color="#161b13"/></linearGradient>
+<linearGradient id="gEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6dcbf"/><stop offset=".45" stop-color="#4a5240" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+<linearGradient id="gWood" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#9c6b3c"/><stop offset=".5" stop-color="#6a4322"/><stop offset="1" stop-color="#2f1d0e"/></linearGradient>
+<linearGradient id="gIron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f685e"/><stop offset=".5" stop-color="#3a3530"/><stop offset="1" stop-color="#191613"/></linearGradient>
+<linearGradient id="gSign" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6bf82"/><stop offset=".55" stop-color="#b9854b"/><stop offset="1" stop-color="#7f5328"/></linearGradient>
+<radialGradient id="gCap" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ff7a5c"/><stop offset="1" stop-color="#9c2a1c"/></radialGradient>
+<clipPath id="cDoor"><circle cx="160" cy="160" r="126"/></clipPath>
+<path id="pLeaf" d="M0 0Q8-7 17 0Q8 7 0 0z"/>
 <radialGradient id="gSheen" cx=".32" cy=".26" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
 <radialGradient id="gBrass" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff3c4"/><stop offset=".4" stop-color="#e8b64c"/><stop offset="1" stop-color="#7a4e12"/></radialGradient>
 <linearGradient id="gBrassL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6a0"/><stop offset=".5" stop-color="#d9a03a"/><stop offset="1" stop-color="#8a5a16"/></linearGradient>
-<linearGradient id="gBolt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4dcee"/><stop offset=".5" stop-color="#7d8aa6"/><stop offset="1" stop-color="#3a4560"/></linearGradient>
+<linearGradient id="gBolt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bdb5a8"/><stop offset=".5" stop-color="#716a60"/><stop offset="1" stop-color="#36312b"/></linearGradient>
 <radialGradient id="gLight" cx=".5" cy=".48" r=".5"><stop offset="0" stop-color="#fffbec"/><stop offset=".35" stop-color="#ffe6a0"/><stop offset=".75" stop-color="#e99f35"/><stop offset="1" stop-color="#5a3208"/></radialGradient>
 <linearGradient id="gTrophy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7cd62"/><stop offset=".55" stop-color="#c98a24"/><stop offset="1" stop-color="#83520f"/></linearGradient>
 </defs>
 </svg>
+<div class="beams" aria-hidden="true"></div>
+<div class="canopy l" aria-hidden="true"></div>
+<div class="canopy r" aria-hidden="true"></div>
+<div class="forest" aria-hidden="true"></div>
+<div class="fireflies" aria-hidden="true"></div>
 <div class="glow" aria-hidden="true"></div>
 
 <header class="top">
   <div class="brand">
-    <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="#f0c058" stroke-width="1.6"/><circle cx="14" cy="11.5" r="3.6" fill="#f0c058"/><path d="M12.2 13.5h3.6l1.3 7.5h-6.2z" fill="#f0c058"/></svg>
+    <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 1.5l6.5 8h-3.4l5.4 7h-4l5.5 6.6h-8.4v3.4h-3.2v-3.4H4l5.5-6.6h-4l5.4-7H7.5z" fill="#f0c058"/><circle cx="14" cy="14.6" r="2.2" fill="#08130d"/><path d="M13 15.8h2l.6 4h-3.2z" fill="#08130d"/></svg>
     <span>Escape Room</span>
   </div>
   <ol class="steps" aria-label="Fortschritt">
@@ -168,7 +191,7 @@ h1:focus{outline:none}
     <h1 id="teamTitle" tabindex="-1">Willkommen beim Escape Room!</h1>
     <form id="teamForm" class="form" novalidate autocomplete="off">
       <label class="lead" for="team">Bitte gebt euren Teamnamen ein.</label>
-      <input id="team" class="field" type="text" name="team" maxlength="30" placeholder="z. B. Die Codeknacker" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" aria-describedby="teamMsg">
+      <input id="team" class="field" type="text" name="team" maxlength="30" placeholder="z. B. Die Waldläufer" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" aria-describedby="teamMsg">
       <p id="teamMsg" class="msg" role="alert"></p>
       <button class="btn" type="submit">Weiter <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </form>
@@ -233,17 +256,55 @@ const hush = el => { el.className = 'msg'; el.textContent = ''; };
 const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
 const teamLabel = t => /^team(\s|-|$)/i.test(t) ? t.replace(/^team/i, 'Team') : 'Team ' + t;
 
-/* Tresor: Rahmen mit Licht und Pokal dahinter, davor die Tür, die sich öffnet */
+/* Waldtür: Steinbogen mit Moos und Efeu, dahinter Licht und Pokal, davor die Holztür, die sich öffnet */
 const around = (n, off, fn) => Array.from({ length: n }, (_, i) => fn(off + i * 360 / n)).join('');
+const seeded = seed => () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const at = (deg, r) => { const a = deg * Math.PI / 180; return [160 + r * Math.cos(a), 160 + r * Math.sin(a)]; };
+const f1 = n => n.toFixed(1);
+const leaf = (x, y, rot, sc, fill) => `<use href="#pLeaf" fill="${fill}" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)}) scale(${sc})"/>`;
+const LEAVES = ['#4f8a3c', '#6ea64a', '#3c6e2e', '#86b85a'];
+const ivySVG = () => {
+  const r = seeded(11), pick = a => a[r() * a.length | 0];
+  let moss = '', vine = 'M', leaves = '';
+  for (let d = 203; d <= 337; d += 8 + r() * 4) {
+    const [x, y] = at(d, 152 + r() * 3);
+    moss += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(9 + r() * 7)}" ry="${f1(4.5 + r() * 3)}" fill="${pick(['#3d6429', '#4d7a34', '#5f8f3f'])}" transform="rotate(${f1(d + 90)} ${f1(x)} ${f1(y)})"/>`;
+    if (r() < .6) { const [hx, hy] = at(d, 156); moss += `<circle cx="${f1(hx)}" cy="${f1(hy)}" r="${f1(1.5 + r() * 2)}" fill="#8fc062" opacity=".8"/>`; }
+  }
+  for (let d = 148, i = 0; d <= 252; d += 9, i++) {
+    const [x, y] = at(d, 149 + Math.sin(i * 1.7) * 4);
+    vine += `${f1(x)} ${f1(y)} `;
+    const side = i % 2 ? 1 : -1, [lx, ly] = at(d, 149 + side * 5);
+    leaves += leaf(lx, ly, d + (side > 0 ? 0 : 180) + (r() - .5) * 50, (.75 + r() * .4).toFixed(2), pick(LEAVES));
+  }
+  let hang = '';
+  for (let i = 0; i < 7; i++) { const y = 22 + i * 11, x = 214 + Math.sin(i * .9) * 5; hang += leaf(x, y, (i % 2 ? 20 : 160) + (r() - .5) * 40, (.6 + r() * .3).toFixed(2), pick(LEAVES)); }
+  let fern = '';
+  for (let i = 0; i < 7; i++) fern += leaf(54, 318, -165 + i * 21 + (r() - .5) * 8, (1.3 + r() * .5).toFixed(2), pick(['#3c6e2e', '#4f8a3c', '#5c9a42']));
+  const shroom = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-3 0h6l1 12h-8z" fill="#efe3c8"/><path d="M-11 1Q-11-12 0-12Q11-12 11 1Q0-2-11 1z" fill="url(#gCap)"/><circle cx="-4" cy="-6" r="1.6" fill="#fff4e0"/><circle cx="3" cy="-8" r="1.3" fill="#fff4e0"/><circle cx="6" cy="-3" r="1.1" fill="#fff4e0"/></g>`;
+  return `<svg class="ivy" viewBox="0 0 320 320" focusable="false">
+${moss}
+<path d="${vine.trim()}" fill="none" stroke="#2f5524" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+${leaves}
+<path d="M212 12C220 40 208 60 216 98" fill="none" stroke="#2f5524" stroke-width="1.8" stroke-linecap="round"/>
+${hang}
+<path d="M14 324C44 300 92 302 128 309C168 299 218 300 250 307C280 302 300 310 308 326Z" fill="#17291a"/>
+<path d="M14 324C44 300 92 302 128 309C168 299 218 300 250 307C280 302 300 310 308 326" fill="none" stroke="#4f7a36" stroke-width="2.5" stroke-linecap="round"/>
+${fern}
+<path d="M96 307l-3-10M101 306l1-11M106 307l4-9M190 303l-2-9M195 302l2-10M200 303l4-8" stroke="#5c8f3e" stroke-width="1.8" stroke-linecap="round"/>
+${shroom(262, 303, 1.15)}${shroom(282, 311, .8)}${shroom(247, 310, .6)}
+</svg>`;
+};
 const vaultSVG = () => `<div class="rays"><i></i></div>
 <svg class="frame" viewBox="0 0 320 320" focusable="false">
 <circle cx="167" cy="171" r="155" fill="#000" opacity=".45"/>
 <circle cx="160" cy="160" r="156" fill="url(#gFrame)"/>
 <circle cx="160" cy="160" r="154.5" fill="none" stroke="url(#gEdge)" stroke-width="3"/>
-${around(12, 15, a => `<circle cx="160" cy="12" r="4.2" fill="url(#gBrass)" transform="rotate(${a} 160 160)"/>`)}
-<rect x="7" y="96" width="26" height="32" rx="6" fill="url(#gBrassL)" stroke="#6a440e"/>
-<rect x="7" y="192" width="26" height="32" rx="6" fill="url(#gBrassL)" stroke="#6a440e"/>
-<circle cx="160" cy="160" r="130" fill="#02040a"/>
+${around(14, 6, a => `<g transform="rotate(${a} 160 160)"><path d="M160 4.5V30" stroke="#10140d" stroke-width="2.6"/><path d="M162.4 6V29" stroke="#d6dcbf" stroke-opacity=".16"/></g>`)}
+<rect x="7" y="96" width="26" height="32" rx="4" fill="url(#gIron)" stroke="#120f0c"/>
+<rect x="7" y="192" width="26" height="32" rx="4" fill="url(#gIron)" stroke="#120f0c"/>
+<circle cx="16" cy="104" r="2" fill="#9a9284"/><circle cx="16" cy="120" r="2" fill="#9a9284"/><circle cx="16" cy="200" r="2" fill="#9a9284"/><circle cx="16" cy="216" r="2" fill="#9a9284"/>
+<circle cx="160" cy="160" r="130" fill="#050402"/>
 <circle cx="160" cy="160" r="123" fill="url(#gLight)"/>
 <g stroke="#4a2f08" stroke-width="1.6">
 <path d="M128 120c-20 0-22 30 4 34M192 120c20 0 22 30-4 34" fill="none" stroke="url(#gTrophy)" stroke-width="7" stroke-linecap="round"/>
@@ -256,14 +317,21 @@ ${around(12, 15, a => `<circle cx="160" cy="12" r="4.2" fill="url(#gBrass)" tran
 </g>
 </svg>
 <svg class="door" viewBox="0 0 320 320" focusable="false">
-${around(8, 22.5, a => `<g transform="rotate(${a} 160 160)"><rect class="bolt" x="266" y="153" width="38" height="14" rx="3" fill="url(#gBolt)" stroke="#1a2133"/></g>`)}
-<circle cx="160" cy="160" r="126" fill="url(#gSteel)"/>
-<circle cx="160" cy="160" r="126" fill="url(#gSheen)"/>
-<circle cx="160" cy="160" r="124.5" fill="none" stroke="url(#gEdge)" stroke-width="3"/>
-<circle cx="160" cy="160" r="106" fill="none" stroke="#0a0f1a" stroke-width="4"/>
-<circle cx="160" cy="160" r="103" fill="none" stroke="#8291b3" stroke-opacity=".35"/>
+${around(8, 22.5, a => `<g transform="rotate(${a} 160 160)"><rect class="bolt" x="266" y="153" width="38" height="14" rx="3" fill="url(#gBolt)" stroke="#15120f"/></g>`)}
+<circle cx="160" cy="160" r="126" fill="url(#gWood)"/>
+<g clip-path="url(#cDoor)">
+${[52, 88, 124, 160, 196, 232, 268].map(x => `<path d="M${x - 9} 34c4 60-4 120 2 252M${x + 8} 34c-3 80 5 150-1 252" fill="none" stroke="#2a170a" stroke-opacity=".32"/>`).join('')}
+${[70, 106, 142, 178, 214, 250].map(x => `<path d="M${x} 30V290" stroke="#1d1108" stroke-width="3"/><path d="M${x + 2.5} 30V290" stroke="#ffdcae" stroke-opacity=".13"/>`).join('')}
+<rect x="30" y="110" width="260" height="13" fill="url(#gIron)"/>
+<rect x="30" y="197" width="260" height="13" fill="url(#gIron)"/>
+${[52, 88, 124, 196, 232, 268].map(x => `<circle cx="${x}" cy="116.5" r="2.4" fill="#a39b8d"/><circle cx="${x}" cy="203.5" r="2.4" fill="#a39b8d"/>`).join('')}
+</g>
+<circle cx="160" cy="160" r="126" fill="url(#gSheen)" opacity=".6"/>
+<circle cx="160" cy="160" r="121.5" fill="none" stroke="url(#gIron)" stroke-width="8"/>
+${around(16, 11.25, a => `<circle cx="160" cy="38.5" r="2.2" fill="#a39b8d" transform="rotate(${a} 160 160)"/>`)}
+<circle cx="160" cy="160" r="125" fill="none" stroke="url(#gEdge)" stroke-width="2" opacity=".55"/>
 <circle class="lamp-glow" cx="160" cy="75" r="13"/>
-<circle class="lamp" cx="160" cy="75" r="6" stroke="#0a0f1a" stroke-width="2"/>
+<circle class="lamp" cx="160" cy="75" r="6" stroke="#1a120a" stroke-width="2"/>
 <g class="wheel">
 ${around(3, 0, a => `<g transform="rotate(${a} 160 160)"><rect x="155" y="100" width="10" height="60" rx="4" fill="url(#gBrassL)" stroke="#6a440e"/><circle cx="160" cy="100" r="10" fill="url(#gBrass)" stroke="#6a440e"/></g>`)}
 <circle cx="164" cy="165" r="46" fill="none" stroke="#05080e" stroke-width="9" opacity=".5"/>
@@ -271,11 +339,65 @@ ${around(3, 0, a => `<g transform="rotate(${a} 160 160)"><rect x="155" y="100" w
 <circle cx="160" cy="160" r="19" fill="url(#gBrass)" stroke="#6a440e"/>
 <circle cx="160" cy="160" r="6" fill="#5a3a0c"/>
 </g>
-<rect x="90" y="228" width="140" height="32" rx="5" fill="url(#gBrassL)" stroke="#6a440e"/>
-<circle cx="99" cy="244" r="2.3" fill="#6a440e"/><circle cx="221" cy="244" r="2.3" fill="#6a440e"/>
+<rect x="88" y="227" width="144" height="34" rx="6" fill="url(#gSign)" stroke="#4a2c10" stroke-width="1.5"/>
+<path d="M95 234c20-2 40 1 58-1M150 255c22 1 44-2 75 0" fill="none" stroke="#7f5328" stroke-opacity=".4"/>
+<circle cx="97" cy="244" r="2.3" fill="#3b2614"/><circle cx="223" cy="244" r="2.3" fill="#3b2614"/>
 <text class="plate-hl" x="160" y="250.3"></text><text class="plate-text" x="160" y="249"></text>
-</svg>`;
+</svg>
+${ivySVG()}`;
 $$('.vault').forEach(v => { v.innerHTML = vaultSVG(); });
+
+/* Hintergrund: drei Reihen Tannen mit Nebel dazwischen, Zweige in den oberen Ecken, Glühwürmchen */
+const pine = (x, base, h, w) => {
+  const top = base - h, tiers = 5, tw = w * .05, pts = [];
+  for (let i = 1; i <= tiers; i++) pts.push([w / 2 * (.28 + .72 * i / tiers), top + h * .86 * i / tiers]);
+  let d = `M${f1(x)} ${f1(top)}`;
+  pts.forEach(([hw, y], i) => { d += `L${f1(x + hw)} ${f1(y)}`; if (i < tiers - 1) d += `L${f1(x + hw * .42)} ${f1(y - h * .035)}`; });
+  const ly = pts[tiers - 1][1];
+  d += `L${f1(x + tw)} ${f1(ly)}L${f1(x + tw)} ${base + 4}L${f1(x - tw)} ${base + 4}L${f1(x - tw)} ${f1(ly)}`;
+  for (let i = tiers - 1; i >= 0; i--) { const [hw, y] = pts[i]; if (i < tiers - 1) d += `L${f1(x - hw * .42)} ${f1(y - h * .035)}`; d += `L${f1(x - hw)} ${f1(y)}`; }
+  return d + 'Z';
+};
+const treeRow = (r, gap, hMin, hMax, baseY, wave) => {
+  let d = '';
+  for (let x = -40 + r() * gap; x < 1640; x += gap * (.6 + r() * .7)) {
+    const h = hMin + r() * (hMax - hMin);
+    d += pine(x, baseY + Math.sin(x / wave) * 12, h, h * (.38 + r() * .12));
+  }
+  return d;
+};
+const forestSVG = () => {
+  const r = seeded(5);
+  const edge = side => [0, 1, 2].map(i => { const h = 330 - i * 60 + r() * 40, x = side ? 1600 - 30 - i * 70 : 30 + i * 70; return pine(x, 424, h, h * .42); }).join('');
+  return `<svg viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" focusable="false">
+<defs><linearGradient id="gMist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0c4" stop-opacity="0"/><stop offset=".7" stop-color="#bfe0c4" stop-opacity=".07"/><stop offset="1" stop-color="#bfe0c4" stop-opacity="0"/></linearGradient></defs>
+<path d="${treeRow(r, 46, 150, 250, 400, 140)}" fill="#0f2519"/>
+<rect y="170" width="1600" height="250" fill="url(#gMist)"/>
+<path d="${treeRow(r, 64, 100, 180, 412, 90)}" fill="#0b1c13"/>
+<rect y="250" width="1600" height="170" fill="url(#gMist)"/>
+<path d="${edge(0)}${edge(1)}${treeRow(r, 210, 70, 150, 414, 70)}" fill="#050d08"/>
+<path d="M0 420V398Q200 380 420 396T820 392T1220 398T1600 388V420z" fill="#050d08"/>
+</svg>`;
+};
+const canopySVG = () => {
+  const r = seeded(23);
+  let g = '';
+  [[0, 40, 300, 30, 1], [0, 120, 220, 110, .8], [0, 6, 180, 150, .75]].forEach(([x0, y0, x1, y1, s]) => {
+    g += `<path d="M${x0} ${y0}Q${(x0 + x1) / 2} ${y0 + 30} ${x1} ${y1}" fill="none" stroke="#0a1710" stroke-width="${4 * s}" stroke-linecap="round"/>`;
+    for (let t = .08; t < 1; t += .07) {
+      const x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * (x0 + x1) / 2 + t * t * x1, y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * (y0 + 30) + t * t * y1;
+      for (const side of [-1, 1]) g += leaf(x, y, (side > 0 ? 60 : -40) + (r() - .5) * 50, (s * (1.3 + r() * .8)).toFixed(2), r() < .5 ? '#0c1d14' : '#0f2418');
+    }
+  });
+  return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMinYMin meet" focusable="false">${g}</svg>`;
+};
+$('.forest').innerHTML = forestSVG();
+$$('.canopy').forEach(c => { c.innerHTML = canopySVG(); });
+$('.fireflies').innerHTML = (() => {
+  const r = seeded(42); let h = '';
+  for (let i = 0; i < 18; i++) h += `<i style="left:${f1(r() * 100)}%;top:${f1(30 + r() * 65)}%;--x:${Math.round((r() - .5) * 140)}px;--y:${Math.round((r() - .5) * 90)}px;--d:${f1(7 + r() * 9)}s;--b:${f1(2.5 + r() * 3)}s;--dl:${f1(-r() * 8)}s"></i>`;
+  return h;
+})();
 
 const setPlate = name => {
   const t = (name || '').replace(/\s+/g, ' ').trim().toUpperCase();
@@ -304,20 +426,21 @@ const setSteps = step => {
   });
 };
 
-/* Konfetti auf einem Canvas: Kanonen aus den unteren Ecken, ein Stoß aus dem Tresor, dann Regen */
+/* Blätter und Goldkonfetti auf einem Canvas: Kanonen aus den unteren Ecken, ein Stoß aus der Tür, dann Blätterregen */
 const confetti = (() => {
   const cv = $('#confetti'), cx = cv.getContext('2d');
-  const COLORS = ['#f0c058', '#ffe49c', '#d4952c', '#fff4d6', '#6ea8ff', '#a98bff', '#8fe3ff'];
+  const COLORS = ['#f0c058', '#ffe49c', '#e08a2e', '#c8552c', '#7fae5a', '#a8d46f', '#4f8a3c', '#d9b44a'];
   const rnd = (a, b) => a + Math.random() * (b - a);
   let parts = [], raf = 0, last = 0, rainUntil = 0, dpr = 1, W = 0, H = 0;
   const fit = () => { dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); };
-  const make = (x, y, ang, sp) => ({ x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, w: rnd(6, 11), h: rnd(9, 16), r: rnd(0, 6.3), vr: rnd(-8, 8), t: rnd(0, 6.3), vt: rnd(5, 11), sw: rnd(15, 45), c: COLORS[Math.random() * COLORS.length | 0], o: Math.random() < .2 });
+  const make = (x, y, ang, sp) => { const k = Math.random(), lf = k > .3; return { x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, w: lf ? rnd(8, 12) : rnd(6, 10), h: lf ? rnd(14, 22) : rnd(9, 15), r: rnd(0, 6.3), vr: rnd(-8, 8), t: rnd(0, 6.3), vt: rnd(5, 11), sw: rnd(15, 45), c: COLORS[Math.random() * COLORS.length | 0], o: k < .12, l: lf }; };
   const clear = () => { cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); };
   const draw = p => {
     const c = Math.cos(p.r), s = Math.sin(p.r), f = Math.cos(p.t);
     cx.setTransform(c * dpr, s * dpr, -s * f * dpr, c * f * dpr, p.x * dpr, p.y * dpr);
     cx.fillStyle = p.c;
-    if (p.o) { cx.beginPath(); cx.arc(0, 0, p.w / 2, 0, 6.2832); cx.fill(); } else cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    if (p.l) { cx.beginPath(); cx.moveTo(0, -p.h / 2); cx.quadraticCurveTo(p.w, 0, 0, p.h / 2); cx.quadraticCurveTo(-p.w, 0, 0, -p.h / 2); cx.fill(); }
+    else if (p.o) { cx.beginPath(); cx.arc(0, 0, p.w / 2, 0, 6.2832); cx.fill(); } else cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
   };
   const tick = ts => {
     const dt = last ? Math.min(.034, (ts - last) / 1000) : .016; last = ts;
